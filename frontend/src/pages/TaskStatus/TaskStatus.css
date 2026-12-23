@@ -1,0 +1,216 @@
+.task-status-page {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.status-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.status-preview label {
+  color: #697386;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-preview select {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 8px 32px 8px 10px;
+  color: #344054;
+  background: #fff;
+}
+
+.task-card {
+  padding: 24px;
+}
+
+.task-card-header,
+.task-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.task-id {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.task-card h2 {
+  margin: 5px 0 0;
+  font-size: 18px;
+}
+
+.status-badge {
+  flex: none;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-badge.pending {
+  color: #667085;
+  background: #eaecf0;
+}
+
+.status-badge.running {
+  color: #175cd3;
+  background: #dbeafe;
+}
+
+.status-badge.completed {
+  color: #16794a;
+  background: #dcfce7;
+}
+
+.status-badge.failed {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.task-details {
+  align-items: flex-start;
+  margin-top: 24px;
+  padding: 20px 0;
+  border-top: 1px solid #edf0f5;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.task-detail {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-detail span,
+.task-detail strong {
+  display: block;
+}
+
+.task-detail span {
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+.task-detail strong {
+  margin-top: 6px;
+  color: #344054;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.running-progress {
+  margin-top: 24px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.progress-label small {
+  color: #98a2b3;
+  font-weight: 400;
+}
+
+.progress-track {
+  height: 8px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+.progress-bar {
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: #2563eb;
+  animation: status-progress 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes status-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(165%); }
+}
+
+.task-error {
+  margin-top: 22px;
+  border-left: 4px solid #d92d20;
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: #912018;
+  background: #fff1f0;
+}
+
+.task-error strong {
+  font-size: 13px;
+}
+
+.task-error p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.task-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #175cd3;
+  background: #eff6ff;
+}
+
+.task-info > span {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #2563eb;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.task-info p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar {
+    animation: none;
+    width: 100%;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 700px) {
+  .task-card-header,
+  .task-details {
+    align-items: flex-start;
+  }
+
+  .task-details {
+    flex-direction: column;
+  }
+
+  .progress-label {
+    flex-direction: column;
+  }
+}
