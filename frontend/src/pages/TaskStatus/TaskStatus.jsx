@@ -4,28 +4,28 @@ import './TaskStatus.css'
 const taskSamples = {
   pending: {
     id: 'TASK-2051',
-    operations: ['Correlation Analysis'],
+    operations: ['Association Rule Mining using FP-Growth'],
     status: 'Pending',
     startTime: '—',
     endTime: '—',
   },
   running: {
     id: 'TASK-2050',
-    operations: ['K-Means Clustering', 'Correlation Analysis'],
+    operations: ['Customer Segmentation using K-Means', 'Association Rule Mining using FP-Growth'],
     status: 'Running',
     startTime: 'Today, 10:24 AM',
     endTime: '—',
   },
   completed: {
     id: 'TASK-2049',
-    operations: ['Classification / Regression', 'Group By Category'],
+    operations: ['Classification using Logistic Regression', 'Monthly Sales Analysis'],
     status: 'Completed',
     startTime: 'Today, 9:48 AM',
     endTime: 'Today, 9:53 AM',
   },
   failed: {
     id: 'TASK-2048',
-    operations: ['Classification / Regression'],
+    operations: ['Classification using Logistic Regression'],
     status: 'Failed',
     startTime: 'Yesterday, 4:12 PM',
     endTime: 'Yesterday, 4:14 PM',

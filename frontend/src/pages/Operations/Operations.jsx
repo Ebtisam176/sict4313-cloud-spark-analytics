@@ -3,27 +3,27 @@ import './Operations.css'
 
 const operations = [
   {
-    id: 'classification-regression',
-    name: 'Classification / Regression',
+    id: 'classification',
+    name: 'Classification using Logistic Regression',
     description: 'Predict values or classify data using supervised learning.',
     icon: '↗',
   },
   {
-    id: 'k-means',
-    name: 'K-Means Clustering',
+    id: 'kmeans',
+    name: 'Customer Segmentation using K-Means',
     description: 'Group similar data points into clusters.',
     icon: '◎',
   },
   {
-    id: 'correlation',
-    name: 'Correlation Analysis',
-    description: 'Explore relationships between numerical features.',
+    id: 'fpgrowth',
+    name: 'Association Rule Mining using FP-Growth',
+    description: 'Discover frequently occurring item combinations and rules.',
     icon: '⌁',
   },
   {
-    id: 'group-by',
-    name: 'Group By Category',
-    description: 'Summarize and group data based on selected categories.',
+    id: 'monthly_sales',
+    name: 'Monthly Sales Analysis',
+    description: 'Summarize sales performance by month.',
     icon: '▦',
   },
 ]

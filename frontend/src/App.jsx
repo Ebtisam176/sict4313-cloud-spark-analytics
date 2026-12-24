@@ -32,10 +32,10 @@ function App() {
   }
 
   const operationNames = {
-    'classification-regression': 'Classification / Regression',
-    'k-means': 'K-Means Clustering',
-    correlation: 'Correlation Analysis',
-    'group-by': 'Group By Category',
+    classification: 'Classification using Logistic Regression',
+    kmeans: 'Customer Segmentation using K-Means',
+    fpgrowth: 'Association Rule Mining using FP-Growth',
+    monthly_sales: 'Monthly Sales Analysis',
   }
   const selectedOperations = selectedOperationIds.map(
     (operationId) => operationNames[operationId],
