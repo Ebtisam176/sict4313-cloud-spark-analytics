@@ -1,0 +1,145 @@
+.upload-page {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.upload-card {
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 24px;
+  border: 2px dashed #b8c7da;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-card.dragging {
+  border-color: #2563eb;
+  background: #f8fbff;
+}
+
+.cloud-upload-icon {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.cloud-upload-icon svg {
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.upload-card h2 {
+  margin: 18px 0 6px;
+  color: #172033;
+  font-size: 18px;
+}
+
+.upload-card p {
+  margin: 0 0 18px;
+  color: #697386;
+  font-size: 13px;
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.browse-button {
+  min-width: 130px;
+}
+
+.upload-limit {
+  margin-top: 14px;
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+.selected-file-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px 18px;
+}
+
+.file-type {
+  padding: 10px 7px;
+  border-radius: 6px;
+  color: #2563eb;
+  background: #eff6ff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.selected-file-info {
+  min-width: 0;
+}
+
+.selected-file-info strong,
+.selected-file-info small {
+  display: block;
+}
+
+.selected-file-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selected-file-info small {
+  margin-top: 4px;
+  color: #98a2b3;
+}
+
+.upload-message {
+  margin: 14px 0 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.upload-message.success {
+  color: #16794a;
+  background: #dcfce7;
+}
+
+.upload-message.error {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .upload-card {
+    min-height: 300px;
+    padding: 36px 18px;
+  }
+
+  .upload-actions .primary-button {
+    width: 100%;
+  }
+}
