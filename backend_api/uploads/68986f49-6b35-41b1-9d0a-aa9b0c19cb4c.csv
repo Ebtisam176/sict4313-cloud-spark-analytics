@@ -1,0 +1,19 @@
+﻿ID;COMPANY NAME;CONTACT NAME;BILLING ADDRESS;PHONE;Number of employes;balance
+1;Adventure Outfitters;Jake Finn;1407 Dusty Fawn Ln Soaptown, SD 57696;605-555-6435;5;1500
+2;Aria Real Estate;Katie Stark;971 Cinder Butterfly St Stoughton, NH 03204;603-555-2460;5;80000
+3;Core Pharmaceuticals;Phillip Yuen;5108 Crystal Gate Blvd Twig City, KS 66208;913-555-5928;80;89000
+4;Everly Publishing;Felicia Reyes;8544 Lazy Bluff Ave Whiskey Creek, KS 66689;316-555-3256;90;89000
+5;Mass Airlines;Miranda Lawson;5316 Colonial Pkwy Esterhazy, NM 88431;575-555-9255;1000;11000
+6;Newhaven Traders;Rick Chaturvedi;2428 S Redding St #2 Bogg's Corner, WA 98175;360-555-5422;500;67000
+7;Overlook Inn;Jill Torrance;3160 Amber Gate Rd Rodney Village, SD 57324;605-555-4495;900;145000
+8;Riley Garden Supply;Vivica da Silva;8595 Thunder Brook Cir Gravity, WA 99304;360-555-4289;88;223000
+9;Knope Equestrian Center;Lil Sebastian;9060 Easy Evening Ln Walkinghood, ME 04126;207-555-7225;88;301000
+10;Venture Brewing;Hank Dean;3034 Foggy Wharf Loop Bee Rock, NE 69823;308-555-1050;925;379000
+11;Placerville Insurance;Chris Kinkade;1028 Quiet Dale Rd Homosassa, MD 21610;443-555-4942;4;457000
+12;Archer Properties;Mallory Figgis;3520 Sleepy Hearth Dr Calendar, WA 99340;425-555-5370;99;535000
+;;;;;;
+;;;;;Numbers of companies;12
+;;;;;Total employees;3784
+;;;;;Employees avg in each company;315.3333333
+;;;;;A campany with fewer employees;4
+;;;;;The company has the highest budget;535000

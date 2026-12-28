@@ -1,0 +1,12 @@
+operation,type,accuracy,customer_id,actual,predicted,cluster_id,customer_count,description
+classification,prediction,0.875,1001,retained,retained,,,
+classification,prediction,0.875,1002,retained,retained,,,
+classification,prediction,0.875,1003,churned,churned,,,
+classification,prediction,0.875,1004,retained,retained,,,
+classification,prediction,0.875,1005,churned,retained,,,
+classification,prediction,0.875,1006,retained,retained,,,
+classification,prediction,0.875,1007,retained,retained,,,
+classification,prediction,0.875,1008,churned,churned,,,
+kmeans,cluster,,,,,0,3,Illustrative occasional lower-value shoppers
+kmeans,cluster,,,,,1,2,Illustrative regular mid-value shoppers
+kmeans,cluster,,,,,2,3,Illustrative high-frequency higher-value shoppers

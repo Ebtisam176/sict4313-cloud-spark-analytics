@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { demoApi } from '../../services/demoApi'
 import './Operations.css'
 
 const operations = [
@@ -34,6 +35,7 @@ function Operations({
   onSelectedOperationsChange,
   onTaskCreated,
   onNavigate,
+  demoMode,
 }) {
   const [message, setMessage] = useState(null)
   const [datasetSource, setDatasetSource] = useState("existing")
@@ -42,6 +44,22 @@ function Operations({
   const [validationStatus, setValidationStatus] = useState(
     datasetSource === "existing" ? "not_checked" : "not_required",
   )
+  const [demoDatasets, setDemoDatasets] = useState([])
+  const [demoDatasetId, setDemoDatasetId] = useState('')
+
+  useEffect(() => {
+    if (!demoMode) return
+    let cancelled = false
+    demoApi.datasets()
+      .then((result) => {
+        if (cancelled) return
+        const datasets = result.datasets || []
+        setDemoDatasets(datasets)
+        if (datasets.length > 0) setDemoDatasetId(datasets[0].dataset_id)
+      })
+      .catch((error) => setMessage({ type: 'error', text: error.message }))
+    return () => { cancelled = true }
+  }, [demoMode])
 
   const requirePreparedDataset = async () => {
     const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
@@ -91,6 +109,26 @@ function Operations({
   const runAnalysis = async () => {
     if (selectedOperationIds.length === 0) {
       setMessage({ type: 'error', text: 'Please select at least one operation.' })
+      return
+    }
+
+    if (demoMode) {
+      if (!demoDatasetId) {
+        setMessage({ type: 'error', text: 'Load or select a sample retail dataset.' })
+        return
+      }
+      try {
+        setIsSubmitting(true)
+        const task = await demoApi.createTask(demoDatasetId, selectedOperationIds)
+        onTaskCreated?.(task.task_id)
+        await demoApi.startTask(task.task_id)
+        setMessage({ type: 'success', text: `Analysis task started. Task ID: ${task.task_id}` })
+        window.setTimeout(() => onNavigate?.('status'), 300)
+      } catch (error) {
+        setMessage({ type: 'error', text: error.message || 'Unable to create analysis task.' })
+      } finally {
+        setIsSubmitting(false)
+      }
       return
     }
 
@@ -172,6 +210,30 @@ function Operations({
       <h1 className="page-heading">Select Operations</h1>
       <p className="page-description">Choose the analysis tasks you want to run.</p>
 
+      {demoMode ? (
+        <>
+          <div className="dataset-summary">
+            <span className="dataset-icon" aria-hidden="true">CSV</span>
+            <div>
+              <small>Sample dataset</small>
+              {demoDatasets.map((item) => (
+                <label key={item.dataset_id}>
+                  <input
+                    type="radio"
+                    name="demo-dataset"
+                    checked={demoDatasetId === item.dataset_id}
+                    onChange={() => setDemoDatasetId(item.dataset_id)}
+                  />
+                  Sample Retail Dataset
+                </label>
+              ))}
+            </div>
+          </div>
+          {demoDatasets.length === 0 && (
+            <p className="operations-message" role="status">No sample datasets loaded. Load the sample from Upload File.</p>
+          )}
+        </>
+      ) : (
       <div className="dataset-summary">
         <span className="dataset-icon" aria-hidden="true">CSV</span>
         <div>
@@ -183,8 +245,9 @@ function Operations({
           </strong>
         </div>
       </div>
+      )}
 
-      <fieldset className="dataset-source">
+      {!demoMode && <fieldset className="dataset-source">
         <legend>Dataset source</legend>
         <label>
           <input
@@ -208,9 +271,9 @@ function Operations({
           />
           Newly uploaded dataset
         </label>
-      </fieldset>
+      </fieldset>}
 
-      {datasetSource === "existing" && (
+      {!demoMode && datasetSource === "existing" && (
         <p className={`operations-message ${validationStatus === "failed" ? "error" : ""}`} role="status">
           Dataset validation: {
             validationStatus === "checking" ? "checking..." :
@@ -221,13 +284,13 @@ function Operations({
         </p>
       )}
 
-      {datasetSource === "existing" && validationStatus !== "validated" && (
+      {!demoMode && datasetSource === "existing" && validationStatus !== "validated" && (
         <p className="operations-message" role="status">
           Task creation and execution remain blocked until Backend dataset validation succeeds.
         </p>
       )}
 
-      {datasetSource === "upload" && (
+      {!demoMode && datasetSource === "upload" && (
         <p className="operations-message error" role="alert">
           Newly uploaded datasets are not executable until preparation, schema validation, and safe fixed-root staging are implemented.
           Preparation status: blocked/not implemented.
@@ -280,22 +343,22 @@ function Operations({
         </p>
       )}
 
-      <label className="execution-confirmation">
+      {!demoMode && <label className="execution-confirmation">
         <input
           type="checkbox"
           checked={executionConfirmed}
           onChange={(event) => setExecutionConfirmed(event.target.checked)}
         />
         Confirm Databricks analysis start
-      </label>
+      </label>}
 
       <div className="actions-row">
         <button
           className="primary-button"
           type="button"
           onClick={runAnalysis}
-          disabled={isSubmitting || datasetSource === "upload" ||
-            validationStatus !== "validated"}
+          disabled={isSubmitting || (!demoMode && (datasetSource === "upload" ||
+            validationStatus !== "validated"))}
         >
           {isSubmitting ? "Creating Task..." : "Run Analysis"}
         </button>

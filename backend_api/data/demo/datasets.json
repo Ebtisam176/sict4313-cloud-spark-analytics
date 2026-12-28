@@ -1,0 +1,11 @@
+[
+  {
+    "dataset_id": "demo-synthetic-retail",
+    "name": "Synthetic Retail Sample",
+    "format": "CSV",
+    "synthetic": true,
+    "prepared": true,
+    "mode": "demo",
+    "description": "Deterministic fictional retail data for demonstration only."
+  }
+]

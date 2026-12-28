@@ -50,6 +50,36 @@
   padding: 24px 14px;
 }
 
+.demo-mode-control {
+  margin: auto 18px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.demo-mode-button {
+  border: 1px solid #64748b;
+  border-radius: 7px;
+  padding: 9px 10px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+
+.demo-mode-button.active {
+  border-color: #f59e0b;
+  color: #111827;
+  background: #fbbf24;
+  font-weight: 800;
+}
+
+.demo-mode-control span {
+  text-align: center;
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
 .sidebar-nav p {
   margin: 0 10px 8px;
   color: #6b7280;

@@ -55,3 +55,35 @@ test("Stage 2 Prompt 8: frontend has loading, error, empty/blocked, and disabled
   assert.match(results, /disabled=\{!availableFormats\.includes\('json'\)\}/);
   assert.doesNotMatch(results, /DATABRICKS_TOKEN|DATABRICKS_HOST/);
 });
+
+test("Workspace Mode uses isolated demo API and normal pages retain real API paths", () => {
+  const app = source("src/App.jsx");
+  const demoApi = source("src/services/demoApi.js");
+  const upload = source("src/pages/Upload/Upload.jsx");
+  const operations = source("src/pages/Operations/Operations.jsx");
+  const status = source("src/pages/TaskStatus/TaskStatus.jsx");
+  const history = source("src/pages/TaskHistory/TaskHistory.jsx");
+  const results = source("src/pages/Results/Results.jsx");
+
+  assert.doesNotMatch(app, /DEMO MODE|Illustrative simulation|Synthetic demo data/);
+  assert.match(demoApi, /\/api\/demo\/datasets/);
+  assert.match(demoApi, /\/api\/demo\/tasks/);
+  assert.match(demoApi, /\/api\/demo\/tasks\/\$\{taskId\}\/download/);
+  assert.match(upload, /demoApi\.loadSample/);
+  assert.match(operations, /demoApi\.createTask/);
+  assert.match(operations, /demoApi\.startTask/);
+  assert.match(status, /demoApi\.task/);
+  assert.match(history, /demoApi\.tasks/);
+  assert.match(results, /demoApi\.operationResult/);
+  assert.match(results, /demoApi\.downloadUrl/);
+  assert.doesNotMatch(source("src/components/Sidebar/Sidebar.jsx"), /Enter Demo Mode|Exit Demo Mode|DEMO MODE/);
+  assert.doesNotMatch(source("src/pages/Upload/Upload.jsx"), /SYNTHETIC DEMO DATA|Synthetic Retail Sample|Load Synthetic Sample Dataset/);
+  assert.doesNotMatch(source("src/pages/Operations/Operations.jsx"), /Run Demo Analysis|Demo task|demo dataset|SYNTHETIC DEMO DATA/);
+  assert.doesNotMatch(source("src/pages/Results/Results.jsx"), /Demo MODE|Download Demo|synthetic demo|Illustrative simulation/);
+
+  assert.match(upload, /\/api\/upload/);
+  assert.match(operations, /\/api\/tasks/);
+  assert.match(status, /\/api\/tasks\/\$\{taskId\}/);
+  assert.match(history, /\/api\/tasks\$\{statusQuery\}/);
+  assert.match(results, /\/api\/tasks\/\$\{taskId\}\/results/);
+});

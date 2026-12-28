@@ -1,0 +1,9 @@
+customer_id,region,units,revenue,category,month,actual_label,predicted_label
+1001,North,3,89.97,Home,2025-01,retained,retained
+1002,South,5,149.95,Electronics,2025-01,retained,retained
+1003,East,2,39.98,Books,2025-02,churned,churned
+1004,West,7,279.93,Electronics,2025-02,retained,retained
+1005,North,1,24.99,Books,2025-03,churned,retained
+1006,South,4,119.96,Home,2025-03,retained,retained
+1007,East,6,209.94,Grocery,2025-04,retained,retained
+1008,West,2,59.98,Grocery,2025-04,churned,churned

@@ -9,8 +9,11 @@ const databricksRoutes = require("./routes/databricksRoutes");
 const datasetValidationRoutes = require("./routes/datasetValidationRoutes");
 const datasetRoutes = require("./routes/datasetRoutes");
 const datasetPreparationRoutes = require("./routes/datasetPreparationRoutes");
+const demoRoutes = require("./routes/demoRoutes");
+const demoExecutorService = require("./services/demoExecutorService");
 
 const app = express();
+void demoExecutorService.recoverInterruptedTasks();
 
 app.use((req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -49,6 +52,7 @@ app.use("/api", databricksRoutes);
 app.use("/api", datasetValidationRoutes);
 app.use("/api", datasetRoutes);
 app.use("/api", datasetPreparationRoutes);
+app.use("/api", demoRoutes);
 
 app.use((error, req, res, next) => {
     void next;
@@ -97,6 +101,14 @@ app.use((error, req, res, next) => {
     }
 
     const taskErrors = {
+        DEMO_NO_OPERATIONS_SELECTED: 400,
+        DEMO_UNSUPPORTED_OPERATION: 400,
+        DEMO_DUPLICATE_OPERATION: 400,
+        DEMO_DATASET_NOT_FOUND: 404,
+        DEMO_TASK_NOT_FOUND: 404,
+        DEMO_TASK_ALREADY_STARTED: 409,
+        DEMO_RESULT_NOT_AVAILABLE: 409,
+        DEMO_UNSUPPORTED_DOWNLOAD_FORMAT: 400,
         INVALID_FILE_ID: 400,
         NO_OPERATIONS_SELECTED: 400,
         UNSUPPORTED_OPERATION: 400,

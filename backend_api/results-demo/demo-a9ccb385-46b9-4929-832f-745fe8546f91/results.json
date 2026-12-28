@@ -1,0 +1,73 @@
+{
+  "mode": "demo",
+  "synthetic": true,
+  "simulation": true,
+  "disclaimer": "Illustrative simulation — not Spark or Databricks output.",
+  "task_id": "demo-a9ccb385-46b9-4929-832f-745fe8546f91",
+  "results": {
+    "classification": {
+      "accuracy": 0.875,
+      "rows": [
+        {
+          "customer_id": "1001",
+          "actual": "retained",
+          "predicted": "retained"
+        },
+        {
+          "customer_id": "1002",
+          "actual": "retained",
+          "predicted": "retained"
+        },
+        {
+          "customer_id": "1003",
+          "actual": "churned",
+          "predicted": "churned"
+        },
+        {
+          "customer_id": "1004",
+          "actual": "retained",
+          "predicted": "retained"
+        },
+        {
+          "customer_id": "1005",
+          "actual": "churned",
+          "predicted": "retained"
+        },
+        {
+          "customer_id": "1006",
+          "actual": "retained",
+          "predicted": "retained"
+        },
+        {
+          "customer_id": "1007",
+          "actual": "retained",
+          "predicted": "retained"
+        },
+        {
+          "customer_id": "1008",
+          "actual": "churned",
+          "predicted": "churned"
+        }
+      ]
+    },
+    "kmeans": {
+      "clusters": [
+        {
+          "cluster_id": 0,
+          "customer_count": 3,
+          "description": "Illustrative occasional lower-value shoppers"
+        },
+        {
+          "cluster_id": 1,
+          "customer_count": 2,
+          "description": "Illustrative regular mid-value shoppers"
+        },
+        {
+          "cluster_id": 2,
+          "customer_count": 3,
+          "description": "Illustrative high-frequency higher-value shoppers"
+        }
+      ]
+    }
+  }
+}
