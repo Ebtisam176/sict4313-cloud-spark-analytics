@@ -1,0 +1,59 @@
+{
+  "volume_path": "/Volumes/workspace/default/my_dataset",
+  "dataset_identity": "80eeaa2d26f08b341d714b3d087916e351cfa131370863ed073b13a8acbf3761",
+  "warehouse_id": "7bf841c637d97923",
+  "validated_at": "2026-12-25T20:57:17.665Z",
+  "files": [
+    {
+      "path": "/Volumes/workspace/default/my_dataset/part-00000-tid-2287040494062364487-a49e0669-ddf7-48d9-b4f9-8b483d3530f3-3043-1.c000.snappy.parquet",
+      "size": "1846097",
+      "last_modified": "Fri, 25 Dec 2026 15:51:40 GMT"
+    },
+    {
+      "path": "/Volumes/workspace/default/my_dataset/part-00001-tid-2287040494062364487-a49e0669-ddf7-48d9-b4f9-8b483d3530f3-3044-1.c000.snappy.parquet",
+      "size": "1782247",
+      "last_modified": "Fri, 25 Dec 2026 15:51:50 GMT"
+    },
+    {
+      "path": "/Volumes/workspace/default/my_dataset/part-00002-tid-2287040494062364487-a49e0669-ddf7-48d9-b4f9-8b483d3530f3-3045-1.c000.snappy.parquet",
+      "size": "1776162",
+      "last_modified": "Fri, 25 Dec 2026 15:52:00 GMT"
+    },
+    {
+      "path": "/Volumes/workspace/default/my_dataset/part-00003-tid-2287040494062364487-a49e0669-ddf7-48d9-b4f9-8b483d3530f3-3039-1.c000.snappy.parquet",
+      "size": "1845473",
+      "last_modified": "Fri, 25 Dec 2026 15:52:09 GMT"
+    },
+    {
+      "path": "/Volumes/workspace/default/my_dataset/part-00004-tid-2287040494062364487-a49e0669-ddf7-48d9-b4f9-8b483d3530f3-3046-1.c000.snappy.parquet",
+      "size": "1781953",
+      "last_modified": "Fri, 25 Dec 2026 15:52:20 GMT"
+    },
+    {
+      "path": "/Volumes/workspace/default/my_dataset/part-00005-tid-2287040494062364487-a49e0669-ddf7-48d9-b4f9-8b483d3530f3-3040-1.c000.snappy.parquet",
+      "size": "1842903",
+      "last_modified": "Fri, 25 Dec 2026 15:52:31 GMT"
+    },
+    {
+      "path": "/Volumes/workspace/default/my_dataset/part-00006-tid-2287040494062364487-a49e0669-ddf7-48d9-b4f9-8b483d3530f3-3041-1.c000.snappy.parquet",
+      "size": "1846724",
+      "last_modified": "Fri, 25 Dec 2026 15:52:45 GMT"
+    },
+    {
+      "path": "/Volumes/workspace/default/my_dataset/part-00007-tid-2287040494062364487-a49e0669-ddf7-48d9-b4f9-8b483d3530f3-3042-1.c000.snappy.parquet",
+      "size": "2068107",
+      "last_modified": "Fri, 25 Dec 2026 15:52:55 GMT"
+    }
+  ],
+  "schema": {
+    "StockCode": "string",
+    "Invoice": "string",
+    "Description": "string",
+    "Quantity": "integer",
+    "InvoiceDate": "timestamp",
+    "Price": "double",
+    "Customer ID": "double",
+    "Country": "string",
+    "_rescued_data": "string"
+  }
+}
