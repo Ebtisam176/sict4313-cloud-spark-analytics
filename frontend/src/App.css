@@ -1,0 +1,162 @@
+.app-shell {
+  min-height: 100%;
+  background: #f4f7fb;
+}
+
+.app-main {
+  min-height: 100vh;
+  margin-left: 256px;
+}
+
+.page-content {
+  padding: 28px 32px 40px;
+  min-width: 0;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.page-heading {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.2;
+}
+
+.page-description {
+  margin: 0 0 24px;
+  color: #697386;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.card {
+  border: 1px solid #e7ecf3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(23, 32, 51, 0.055);
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 40px;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.primary-button {
+  border: 1px solid #2563eb;
+  color: #fff;
+  background: #2563eb;
+}
+
+.secondary-button {
+  color: #344054;
+  border: 1px solid #d0d5dd;
+  background: #fff;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: #98a2b3;
+  background: #f9fafb;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.view-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+  box-shadow: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 2px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.status-badge.pending,
+.status-badge.unknown {
+  color: #475467;
+  background: #eaecf0;
+}
+
+.status-badge.running,
+.status-badge.in_progress {
+  color: #175cd3;
+  background: #dbeafe;
+}
+
+.status-badge.completed,
+.status-badge.verified {
+  color: #067647;
+  background: #dcfae6;
+}
+
+.status-badge.failed,
+.status-badge.error {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.status-badge.blocked,
+.status-badge.unavailable {
+  color: #854a0e;
+  background: #fef0c7;
+}
+
+input[type="text"],
+input[type="search"],
+select {
+  color: #344054;
+}
+
+@media (max-width: 820px) {
+  .app-main {
+    margin-left: 0;
+  }
+
+  .page-content {
+    padding: 22px 18px 32px;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    display: block;
+    border: 0;
+    background: rgba(15, 23, 42, 0.45);
+  }
+}
+
+@media (max-width: 600px) {
+  .page-content {
+    padding: 18px 14px 28px;
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "datasetId": "original_dataset",
+    "datasetType": "original",
+    "originalFilename": null,
+    "fileFormat": "parquet",
+    "fileSize": null,
+    "localStoragePath": null,
+    "cloudStoragePath": "/Volumes/workspace/default/my_dataset",
+    "uploadStatus": "existing",
+    "validationStatus": "unknown",
+    "executionReady": false,
+    "checksumSha256": null,
+    "createdAt": "2026-12-26T16:07:22.736Z",
+    "updatedAt": "2026-12-26T16:36:51.010Z",
+    "preparationStatus": "blocked",
+    "preparationError": "Safe Databricks preparation orchestration is unavailable. No fixed-directory mutation or execution readiness claim was made.",
+    "preparationCreatedAt": "2026-12-26T16:35:50.411Z"
+  }
+]
