@@ -1,6 +1,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const taskService = require("./taskService");
+const taskResultRepository = require("../repositories/taskResultRepository");
 
 const backendRoot = path.resolve(__dirname, "../..");
 const resultsRoot = path.join(backendRoot, "results");
@@ -68,31 +69,79 @@ async function findAvailableFiles(resolvedPath) {
 
 async function getTaskResults(taskId) {
     const task = await taskService.getTask(taskId);
-    if (task.status !== "completed") {
-        throw createError("TASK_NOT_COMPLETED", "Results are available only after the task is completed.");
+    let operationResults = await taskResultRepository.findTask(task.task_id);
+    operationResults = operationResults.map((result) => {
+        if (result.snapshotStatus === "in_progress") {
+            return {
+                ...result,
+                snapshotStatus: "unknown",
+                verificationStatus: "pending",
+                available: false,
+                errorCode: "SNAPSHOT_RECONCILIATION_REQUIRED",
+                errorMessage: "Snapshot state requires reconciliation after a backend restart."
+            };
+        }
+        return result;
+    });
+    const operationNames = new Set(operationResults.map((result) => result.operationName));
+    for (const operation of task.operations || []) {
+        if (!operationNames.has(operation)) {
+            operationResults.push({
+                taskId: task.task_id,
+                operationName: operation,
+                snapshotStatus: "unavailable",
+                verificationStatus: "not_verified",
+                available: false
+            });
+        }
     }
-
-    const resolvedPath = await resolveResultPath(task.result_path);
-    const files = await findAvailableFiles(resolvedPath);
-    if (files.length === 0) {
-        throw createError("RESULT_FILE_NOT_FOUND", "No CSV or JSON result files are available.");
-    }
-
-    const available = await Promise.all(files.map(async (file) => {
-        const fileStat = await fs.stat(file);
-        return {
-            format: path.extname(file).slice(1).toLowerCase(),
-            file_name: path.basename(file),
-            file_size: fileStat.size
-        };
-    }));
-
     return {
         task_id: task.task_id,
         status: task.status,
-        result_path: task.result_path,
-        available_results: available
+        result_status: operationResults.some((result) => result.available) ? "available" : "unavailable",
+        result_path: null,
+        available_results: [],
+        operation_results: operationResults
+            .filter((result) => result.taskId === task.task_id)
+            .map((result) => ({
+                operation: result.operationName,
+                status: result.snapshotStatus,
+                verification_status: result.verificationStatus,
+                available: result.available === true && result.snapshotStatus === "verified",
+                snapshot_status: result.snapshotStatus,
+                verificationStatus: result.verificationStatus,
+                destination_snapshot_path: result.destinationSnapshotPath || null,
+                file_count: result.fileCount ?? null,
+                total_size: result.totalSize ?? null,
+                error_code: result.errorCode || null,
+                error_message: result.errorMessage || null
+            }))
     };
+}
+
+async function getTaskOperationResult(taskId, operation) {
+    await taskService.getTask(taskId);
+    const result = await taskResultRepository.findOperation(taskId, operation);
+    if (!result) {
+        return {
+            taskId,
+            operationName: operation,
+            snapshotStatus: "unavailable",
+            verificationStatus: "not_verified",
+            available: false
+        };
+    }
+    if (result.snapshotStatus === "in_progress") {
+        return {
+            ...result,
+            snapshotStatus: "unknown",
+            verificationStatus: "pending",
+            available: false,
+            errorCode: "SNAPSHOT_RECONCILIATION_REQUIRED",
+            errorMessage: "Snapshot state requires reconciliation after a backend restart."
+        };
+    }
+    return result;
 }
 
 async function getDownloadFile(taskId, format) {
@@ -101,6 +150,14 @@ async function getDownloadFile(taskId, format) {
     }
 
     const task = await taskService.getTask(taskId);
+    const snapshots = await taskResultRepository.findTask(taskId);
+    if (!snapshots.some((snapshot) =>
+        snapshot.available === true &&
+        snapshot.snapshotStatus === "verified" &&
+        snapshot.verificationStatus === "verified"
+    )) {
+        throw createError("RESULTS_UNAVAILABLE", "No verified task-specific snapshot is available for download.");
+    }
     if (task.status !== "completed") {
         throw createError("TASK_NOT_COMPLETED", "Results can only be downloaded for completed tasks.");
     }
@@ -131,5 +188,6 @@ async function getDownloadFile(taskId, format) {
 
 module.exports = {
     getTaskResults,
+    getTaskOperationResult,
     getDownloadFile
 };

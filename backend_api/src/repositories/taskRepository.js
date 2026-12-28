@@ -3,6 +3,7 @@ const path = require("path");
 
 const repositoryDirectory = path.resolve(__dirname, "../../data");
 const repositoryPath = path.join(repositoryDirectory, "tasks.json");
+let writeQueue = Promise.resolve();
 
 async function ensureRepository() {
     await fs.mkdir(repositoryDirectory, { recursive: true });
@@ -16,7 +17,20 @@ async function ensureRepository() {
 async function findAll() {
     await ensureRepository();
     const contents = await fs.readFile(repositoryPath, "utf8");
-    return JSON.parse(contents);
+    let tasks;
+    try {
+        tasks = JSON.parse(contents);
+    } catch {
+        const error = new Error("The task repository contains corrupted JSON.");
+        error.code = "DATA_REPOSITORY_CORRUPTED";
+        throw error;
+    }
+    if (!Array.isArray(tasks)) {
+        const error = new Error("The task repository has an invalid structure.");
+        error.code = "DATA_REPOSITORY_CORRUPTED";
+        throw error;
+    }
+    return tasks;
 }
 
 async function findById(taskId) {
@@ -25,15 +39,40 @@ async function findById(taskId) {
 }
 
 async function create(task) {
-    await ensureRepository();
-    const tasks = await findAll();
-    tasks.push(task);
-    await fs.writeFile(repositoryPath, JSON.stringify(tasks, null, 2), "utf8");
-    return task;
+    const operation = writeQueue.then(async () => {
+        await ensureRepository();
+        const tasks = await findAll();
+        tasks.push(task);
+        const temporaryPath = `${repositoryPath}.tmp`;
+        await fs.writeFile(temporaryPath, JSON.stringify(tasks, null, 2), "utf8");
+        await fs.rename(temporaryPath, repositoryPath);
+        return task;
+    });
+    writeQueue = operation.catch(() => {});
+    return operation;
+}
+
+async function update(taskId, changes) {
+    const operation = writeQueue.then(async () => {
+        await ensureRepository();
+        const tasks = await findAll();
+        const index = tasks.findIndex((task) => task.task_id === taskId);
+        if (index === -1) return null;
+
+        const updatedTask = { ...tasks[index], ...changes, task_id: taskId };
+        tasks[index] = updatedTask;
+        const temporaryPath = `${repositoryPath}.tmp`;
+        await fs.writeFile(temporaryPath, JSON.stringify(tasks, null, 2), "utf8");
+        await fs.rename(temporaryPath, repositoryPath);
+        return updatedTask;
+    });
+    writeQueue = operation.catch(() => {});
+    return operation;
 }
 
 module.exports = {
     findAll,
     findById,
-    create
+    create,
+    update
 };

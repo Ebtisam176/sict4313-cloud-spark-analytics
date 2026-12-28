@@ -25,7 +25,19 @@ async function exists(fileId) {
     );
 }
 
+async function getPath(fileId) {
+    await ensureUploadDirectory();
+    const files = await fs.readdir(uploadDirectory);
+    const match = files.find((fileName) =>
+        [".csv", ".json", ".parquet"].some(
+            (extension) => fileName === `${fileId}${extension}`
+        )
+    );
+    return match ? path.join(uploadDirectory, match) : null;
+}
+
 module.exports = {
     save,
-    exists
+    exists,
+    getPath
 };
