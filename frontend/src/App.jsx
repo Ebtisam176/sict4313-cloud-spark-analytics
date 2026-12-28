@@ -17,16 +17,39 @@ const pages = {
 }
 
 function App() {
-  const [activePage, setActivePage] = useState('upload')
+  const [activePage, setActivePage] = useState(() => {
+    if (localStorage.getItem('cloudflow-demo-mode') === 'true' &&
+      localStorage.getItem('cloudflow-demo-task-id')) return 'status'
+    return 'upload'
+  })
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [dataset, setDataset] = useState(null)
   const [selectedOperationIds, setSelectedOperationIds] = useState([])
-  const [currentTaskId, setCurrentTaskId] = useState(null)
+  const [demoMode, setDemoMode] = useState(() => localStorage.getItem('cloudflow-demo-mode') === 'true')
+  const [currentTaskId, setCurrentTaskId] = useState(() =>
+    demoMode ? localStorage.getItem('cloudflow-demo-task-id') : null
+  )
   const { label, Component } = pages[activePage]
 
   const navigate = (page) => {
     setActivePage(page)
     setSidebarOpen(false)
+  }
+
+  const changeDemoMode = (enabled) => {
+    setDemoMode(enabled)
+    localStorage.setItem('cloudflow-demo-mode', String(enabled))
+    if (enabled) {
+      setCurrentTaskId(localStorage.getItem('cloudflow-demo-task-id'))
+    } else {
+      setCurrentTaskId(null)
+      localStorage.removeItem('cloudflow-demo-task-id')
+    }
+  }
+
+  const selectTask = (taskId) => {
+    setCurrentTaskId(taskId)
+    if (demoMode) localStorage.setItem('cloudflow-demo-task-id', taskId)
   }
 
   const operationNames = {
@@ -49,7 +72,13 @@ function App() {
           onClick={() => setSidebarOpen(false)}
         />
       )}
-      <Sidebar activePage={activePage} onNavigate={navigate} open={sidebarOpen} />
+      <Sidebar
+        activePage={activePage}
+        onNavigate={navigate}
+        open={sidebarOpen}
+        demoMode={demoMode}
+        onDemoModeChange={changeDemoMode}
+      />
       <div className="app-main">
         <Navbar
           title={label}
@@ -58,14 +87,15 @@ function App() {
         />
         <main className="page-content">
           <Component
+            demoMode={demoMode}
             dataset={dataset}
             onDatasetChange={setDataset}
             selectedOperationIds={selectedOperationIds}
             onSelectedOperationsChange={setSelectedOperationIds}
             selectedOperations={selectedOperations}
             taskId={currentTaskId}
-            onTaskCreated={setCurrentTaskId}
-            onTaskSelect={setCurrentTaskId}
+            onTaskCreated={selectTask}
+            onTaskSelect={selectTask}
             onNavigate={navigate}
           />
         </main>

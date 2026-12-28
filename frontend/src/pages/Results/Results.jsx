@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { demoApi } from '../../services/demoApi'
 import './Results.css'
 
-function Results({ dataset, taskId }) {
+function Results({ dataset, taskId, demoMode }) {
   const [results, setResults] = useState(null)
+  const [demoOperationDetails, setDemoOperationDetails] = useState({})
   const [loading, setLoading] = useState(Boolean(taskId))
   const [errorMessage, setErrorMessage] = useState(
     taskId ? null : 'No task has been selected.',
@@ -14,14 +16,28 @@ function Results({ dataset, taskId }) {
     const controller = new AbortController()
     const fetchResults = async () => {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-        const response = await fetch(`${apiUrl}/api/tasks/${taskId}/results`, {
-          signal: controller.signal,
-        })
-        const result = await response.json()
-
-        if (!response.ok) {
-          throw new Error(result.error || 'Unable to retrieve task results.')
+        let result
+        if (demoMode) {
+          result = await demoApi.results(taskId)
+          const details = {}
+          await Promise.all((result.operation_results || []).map(async (operation) => {
+            if (!operation.available) return
+            try {
+              details[operation.operation] = await demoApi.operationResult(taskId, operation.operation)
+            } catch (error) {
+              details[operation.operation] = { error: error.message }
+            }
+          }))
+          if (!controller.signal.aborted) setDemoOperationDetails(details)
+        } else {
+          const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+          const response = await fetch(`${apiUrl}/api/tasks/${taskId}/results`, {
+            signal: controller.signal,
+          })
+          result = await response.json()
+          if (!response.ok) {
+            throw new Error(result.error || 'Unable to retrieve task results.')
+          }
         }
 
         setResults(result)
@@ -38,9 +54,13 @@ function Results({ dataset, taskId }) {
 
     fetchResults()
     return () => controller.abort()
-  }, [taskId])
+  }, [taskId, demoMode])
 
   const download = (format) => {
+    if (demoMode) {
+      window.location.assign(demoApi.downloadUrl(taskId, format))
+      return
+    }
     const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
     window.location.assign(
       `${apiUrl}/api/tasks/${taskId}/download?format=${format}`,
@@ -62,6 +82,74 @@ function Results({ dataset, taskId }) {
         <h1 className="page-heading">Analysis Results</h1>
         <p className="page-description">Explore and download your data processing results.</p>
         <p className="results-state error" role="alert">{errorMessage}</p>
+      </section>
+    )
+  }
+
+  if (demoMode) {
+    const operationResults = results?.operation_results || []
+    const resultRows = (detail) => {
+      const fixture = detail?.result
+      if (!fixture) return []
+      return fixture.rows || fixture.clusters || fixture.rules || []
+    }
+    const headings = (rows) => rows.length > 0 ? Object.keys(rows[0]) : []
+
+    return (
+      <section className="results-page">
+        <h1 className="page-heading">Analysis Results</h1>
+        <p className="page-description">Explore and download your analysis results.</p>
+        <div className="download-actions">
+          <button className="secondary-button" type="button" onClick={() => download('csv')}>
+            Download CSV
+          </button>
+          <button className="primary-button" type="button" onClick={() => download('json')}>
+            Download JSON
+          </button>
+        </div>
+        {operationResults.map((operation) => {
+          const detail = demoOperationDetails[operation.operation]
+          const rows = resultRows(detail)
+          const labels = headings(rows)
+          return (
+            <section className="results-section" key={operation.operation}>
+              <h2 className="section-heading">{operation.operation}</h2>
+              {!operation.available ? (
+                <p className="results-state" role="status">
+                  Result unavailable — this operation has not completed.
+                </p>
+              ) : detail?.error ? (
+                <p className="results-state error" role="alert">{detail.error}</p>
+              ) : (
+                <>
+                  {operation.operation === 'classification' && detail.result.accuracy !== undefined && (
+                    <p><strong>Illustrative accuracy:</strong> {detail.result.accuracy}</p>
+                  )}
+                  {rows.length > 0 && (
+                    <div className="card results-table-wrap">
+                      <table className="results-table">
+                        <thead>
+                          <tr>{labels.map((label) => <th key={label}>{label.replaceAll('_', ' ')}</th>)}</tr>
+                        </thead>
+                        <tbody>
+                          {rows.map((row, index) => (
+                            <tr key={index}>
+                              {labels.map((label) => (
+                                <td key={label}>
+                                  {Array.isArray(row[label]) ? row[label].join(', ') : String(row[label] ?? '')}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </>
+              )}
+            </section>
+          )
+        })}
       </section>
     )
   }

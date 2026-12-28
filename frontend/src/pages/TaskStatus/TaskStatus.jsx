@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { demoApi } from '../../services/demoApi'
 import './TaskStatus.css'
 
 const operationLabels = {
@@ -23,7 +24,7 @@ function formatTime(value) {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString()
 }
 
-function TaskStatus({ dataset, taskId }) {
+function TaskStatus({ dataset, taskId, demoMode }) {
   const [task, setTask] = useState(null)
   const [loading, setLoading] = useState(Boolean(taskId))
   const [errorMessage, setErrorMessage] = useState(
@@ -41,15 +42,17 @@ function TaskStatus({ dataset, taskId }) {
       if (requestInFlight) return
       requestInFlight = true
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-        const response = await fetch(`${apiUrl}/api/tasks/${taskId}`)
-        const result = await response.json()
-
-        if (!response.ok) {
-          if (response.status === 404) {
-            throw new Error('Task not found.')
+        let result
+        if (demoMode) {
+          result = await demoApi.task(taskId)
+        } else {
+          const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+          const response = await fetch(`${apiUrl}/api/tasks/${taskId}`)
+          result = await response.json()
+          if (!response.ok) {
+            if (response.status === 404) throw new Error('Task not found.')
+            throw new Error(result.error || 'Unable to retrieve task information.')
           }
-          throw new Error(result.error || 'Unable to retrieve task information.')
         }
 
         if (!cancelled) {
@@ -72,13 +75,15 @@ function TaskStatus({ dataset, taskId }) {
     }
 
     fetchTask()
-    intervalId = window.setInterval(fetchTask, 5000)
+    intervalId = demoMode
+      ? window.setInterval(fetchTask, 1500)
+      : window.setInterval(fetchTask, 5000)
 
     return () => {
       cancelled = true
       if (intervalId) window.clearInterval(intervalId)
     }
-  }, [taskId])
+  }, [taskId, demoMode])
 
   if (loading) {
     return (
@@ -111,7 +116,7 @@ function TaskStatus({ dataset, taskId }) {
       <div className="card task-card">
         <div className="task-card-header">
           <div>
-            <span className="task-id">{task.task_id}</span>
+            <span className="task-id">{task.task_id.replace(/^demo-/, '')}</span>
             <h2>Dataset Processing</h2>
           </div>
           <span className={`status-badge ${status}`}>{statusLabel}</span>
@@ -120,7 +125,7 @@ function TaskStatus({ dataset, taskId }) {
         <div className="task-details">
           <div className="task-detail">
             <span>Dataset</span>
-            <strong>{dataset?.name || 'No dataset selected'}</strong>
+            <strong>{demoMode ? 'Sample Retail Dataset' : dataset?.name || 'No dataset selected'}</strong>
           </div>
           <div className="task-detail">
             <span>Selected operations</span>

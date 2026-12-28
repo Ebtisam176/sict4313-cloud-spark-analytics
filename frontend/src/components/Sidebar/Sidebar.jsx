@@ -8,7 +8,7 @@ const navigation = [
   { id: 'results', label: 'Results', icon: '\u25A6' },
 ]
 
-function Sidebar({ activePage, onNavigate, open }) {
+function Sidebar({ activePage, onNavigate, open, demoMode, onDemoModeChange }) {
   return (
     <aside id="main-navigation" className={open ? 'sidebar open' : 'sidebar'}>
       <div className="brand">
@@ -33,6 +33,16 @@ function Sidebar({ activePage, onNavigate, open }) {
           </button>
         ))}
       </nav>
+      <div className="demo-mode-control">
+        <button
+          type="button"
+          className={demoMode ? 'demo-mode-button active' : 'demo-mode-button'}
+          aria-pressed={demoMode}
+          onClick={() => onDemoModeChange(!demoMode)}
+        >
+          {demoMode ? 'Return to Main Workspace' : 'Open Workspace'}
+        </button>
+      </div>
       <div className="sidebar-footer">
         <div className="help-icon">?</div>
         <div>

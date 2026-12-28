@@ -1,0 +1,110 @@
+[
+  {
+    "task_id": "demo-1f9ea773-a553-4813-a23a-489efd45acb4",
+    "operation": "classification",
+    "available": true,
+    "updated_at": "2026-12-28T14:45:52.274Z"
+  },
+  {
+    "task_id": "demo-1f9ea773-a553-4813-a23a-489efd45acb4",
+    "operation": "kmeans",
+    "available": true,
+    "updated_at": "2026-12-28T14:45:52.280Z"
+  },
+  {
+    "task_id": "demo-1f9ea773-a553-4813-a23a-489efd45acb4",
+    "operation": "monthly_sales",
+    "available": true,
+    "updated_at": "2026-12-28T14:45:52.285Z"
+  },
+  {
+    "task_id": "demo-1f9ea773-a553-4813-a23a-489efd45acb4",
+    "operation": "fpgrowth",
+    "available": true,
+    "updated_at": "2026-12-28T14:45:52.288Z"
+  },
+  {
+    "task_id": "demo-243808a4-0a91-43fe-b3d3-4c37c84ae105",
+    "operation": "classification",
+    "available": true,
+    "updated_at": "2026-12-28T14:45:31.926Z"
+  },
+  {
+    "task_id": "demo-243808a4-0a91-43fe-b3d3-4c37c84ae105",
+    "operation": "kmeans",
+    "available": true,
+    "updated_at": "2026-12-28T14:45:31.934Z"
+  },
+  {
+    "task_id": "demo-243808a4-0a91-43fe-b3d3-4c37c84ae105",
+    "operation": "monthly_sales",
+    "available": true,
+    "updated_at": "2026-12-28T14:45:31.938Z"
+  },
+  {
+    "task_id": "demo-243808a4-0a91-43fe-b3d3-4c37c84ae105",
+    "operation": "fpgrowth",
+    "available": true,
+    "updated_at": "2026-12-28T14:45:31.943Z"
+  },
+  {
+    "task_id": "demo-9828e343-2a0e-4147-91b5-0dcd4ee5f793",
+    "operation": "classification",
+    "available": true,
+    "updated_at": "2026-12-28T14:10:36.603Z"
+  },
+  {
+    "task_id": "demo-9828e343-2a0e-4147-91b5-0dcd4ee5f793",
+    "operation": "fpgrowth",
+    "available": true,
+    "updated_at": "2026-12-28T14:10:36.610Z"
+  },
+  {
+    "task_id": "demo-9828e343-2a0e-4147-91b5-0dcd4ee5f793",
+    "operation": "kmeans",
+    "available": true,
+    "updated_at": "2026-12-28T14:10:36.617Z"
+  },
+  {
+    "task_id": "demo-9828e343-2a0e-4147-91b5-0dcd4ee5f793",
+    "operation": "monthly_sales",
+    "available": true,
+    "updated_at": "2026-12-28T14:10:36.622Z"
+  },
+  {
+    "task_id": "demo-2b0ab1f6-c808-45d8-9f87-dd142e6b5f59",
+    "operation": "classification",
+    "available": true,
+    "updated_at": "2026-12-28T14:18:45.990Z"
+  },
+  {
+    "task_id": "demo-2b0ab1f6-c808-45d8-9f87-dd142e6b5f59",
+    "operation": "kmeans",
+    "available": true,
+    "updated_at": "2026-12-28T14:18:45.996Z"
+  },
+  {
+    "task_id": "demo-2b0ab1f6-c808-45d8-9f87-dd142e6b5f59",
+    "operation": "monthly_sales",
+    "available": true,
+    "updated_at": "2026-12-28T14:18:46.001Z"
+  },
+  {
+    "task_id": "demo-2b0ab1f6-c808-45d8-9f87-dd142e6b5f59",
+    "operation": "fpgrowth",
+    "available": true,
+    "updated_at": "2026-12-28T14:18:46.005Z"
+  },
+  {
+    "task_id": "demo-a9ccb385-46b9-4929-832f-745fe8546f91",
+    "operation": "classification",
+    "available": true,
+    "updated_at": "2026-12-28T14:19:57.807Z"
+  },
+  {
+    "task_id": "demo-a9ccb385-46b9-4929-832f-745fe8546f91",
+    "operation": "kmeans",
+    "available": true,
+    "updated_at": "2026-12-28T14:19:57.813Z"
+  }
+]

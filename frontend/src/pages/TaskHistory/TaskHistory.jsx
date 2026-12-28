@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { demoApi } from '../../services/demoApi'
 import './TaskHistory.css'
 
 const operationLabels = {
@@ -23,7 +24,7 @@ function formatTime(value) {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString()
 }
 
-function TaskHistory({ onNavigate, onTaskSelect }) {
+function TaskHistory({ onNavigate, onTaskSelect, demoMode }) {
   const [tasks, setTasks] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
@@ -35,16 +36,20 @@ function TaskHistory({ onNavigate, onTaskSelect }) {
 
     const fetchTasks = async () => {
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-        const statusQuery =
-          statusFilter === 'All' ? '' : `?status=${statusFilter.toLowerCase()}`
-        const response = await fetch(`${apiUrl}/api/tasks${statusQuery}`, {
-          signal: controller.signal,
-        })
-        const result = await response.json()
-
-        if (!response.ok) {
-          throw new Error(result.error || 'Unable to retrieve task history.')
+        let result
+        if (demoMode) {
+          result = await demoApi.tasks()
+        } else {
+          const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+          const statusQuery =
+            statusFilter === 'All' ? '' : `?status=${statusFilter.toLowerCase()}`
+          const response = await fetch(`${apiUrl}/api/tasks${statusQuery}`, {
+            signal: controller.signal,
+          })
+          result = await response.json()
+          if (!response.ok) {
+            throw new Error(result.error || 'Unable to retrieve task history.')
+          }
         }
 
         setTasks(result)
@@ -60,18 +65,23 @@ function TaskHistory({ onNavigate, onTaskSelect }) {
 
     fetchTasks()
     return () => controller.abort()
-  }, [statusFilter])
+  }, [statusFilter, demoMode])
 
   const filteredTasks = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
 
     return tasks.filter((task) => {
-      const filename = task.file_name || task.filename || ''
+      const filename = demoMode
+        ? 'Sample Retail Dataset'
+        : (task.file_name || task.filename || task.dataset_id || '')
       const searchableText =
         `${task.task_id} ${task.file_id} ${filename}`.toLowerCase()
-      return !query || searchableText.includes(query)
+      const matchesStatus =
+        statusFilter === 'All' ||
+        task.status?.toLowerCase() === statusFilter.toLowerCase()
+      return matchesStatus && (!query || searchableText.includes(query))
     })
-  }, [tasks, searchQuery])
+  }, [tasks, searchQuery, statusFilter, demoMode])
 
   const changeStatusFilter = (value) => {
     setStatusFilter(value)
@@ -139,8 +149,10 @@ function TaskHistory({ onNavigate, onTaskSelect }) {
             <tbody>
               {filteredTasks.map((task) => (
                 <tr key={task.task_id}>
-                  <td><strong>{task.task_id}</strong></td>
-                  <td>{task.file_name || task.filename || task.file_id}</td>
+                  <td>
+                    <strong>{task.task_id.replace(/^demo-/, '')}</strong>
+                  </td>
+                  <td>{demoMode ? 'Sample Retail Dataset' : (task.file_name || task.filename || task.file_id)}</td>
                   <td>
                     <div className="operation-list">
                       {task.operations.map((operation) => (

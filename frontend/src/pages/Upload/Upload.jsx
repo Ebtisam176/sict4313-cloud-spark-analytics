@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { demoApi } from '../../services/demoApi'
 import './Upload.css'
 
 function formatFileSize(bytes) {
@@ -11,13 +12,52 @@ function getFileFormat(fileName) {
   return fileName?.split('.').pop()?.toUpperCase() || ''
 }
 
-function Upload({ dataset, onDatasetChange, onNavigate }) {
+function Upload({ dataset, onDatasetChange, onNavigate, demoMode }) {
   const fileInputRef = useRef(null)
   const [selectedFile, setSelectedFile] = useState(dataset)
   const [message, setMessage] = useState(null)
   const [isDragging, setIsDragging] = useState(false)
   const [isUploading, setIsUploading] = useState(false)
   const [uploadResult, setUploadResult] = useState(null)
+  const [demoDatasets, setDemoDatasets] = useState([])
+
+  useEffect(() => {
+    if (!demoMode) return
+    let cancelled = false
+    demoApi.datasets()
+      .then((result) => {
+        if (!cancelled) setDemoDatasets(result.datasets || [])
+      })
+      .catch((error) => setMessage({ type: 'error', text: error.message }))
+    return () => { cancelled = true }
+  }, [demoMode])
+
+  const loadDemoDataset = async () => {
+    if (isUploading) return
+    setIsUploading(true)
+    setMessage(null)
+    try {
+      const loaded = await demoApi.loadSample()
+      setUploadResult({ demo: true, ...loaded })
+      onDatasetChange({
+        name: loaded.name,
+        dataset_id: loaded.dataset_id,
+        format: loaded.format,
+        synthetic: true,
+        prepared: loaded.prepared,
+      })
+      setDemoDatasets((current) =>
+        current.some((item) => item.dataset_id === loaded.dataset_id)
+          ? current
+          : [...current, loaded],
+      )
+      setMessage({ type: 'success', text: `${loaded.name} loaded successfully.` })
+    } catch (error) {
+      setMessage({ type: 'error', text: error.message })
+    } finally {
+      setIsUploading(false)
+    }
+  }
 
   const selectFile = (file) => {
     if (!file) return
@@ -105,6 +145,39 @@ function Upload({ dataset, onDatasetChange, onNavigate }) {
         Upload a CSV, JSON, or Parquet dataset to CloudFlow for cloud processing.
       </p>
 
+      {demoMode ? (
+        <>
+          <div className="card upload-status-card">
+            <strong>Sample Retail Dataset</strong>
+            <p>Load the included retail sample for analysis.</p>
+            <button
+              className="primary-button"
+              type="button"
+              onClick={loadDemoDataset}
+              disabled={isUploading}
+            >
+              {isUploading ? 'Loading...' : 'Load Sample Retail Dataset'}
+            </button>
+          </div>
+          {demoDatasets.length > 0 && (
+            <div className="card selected-file-card">
+              <div className="file-type">CSV</div>
+              <div className="selected-file-info">
+                <strong>Available sample datasets</strong>
+                {demoDatasets.map((item) => (
+                  <small key={item.dataset_id}>Sample Retail Dataset — CSV</small>
+                ))}
+              </div>
+            </div>
+          )}
+          {uploadResult?.demo && (
+            <div className="card upload-status-card" role="status">
+              <strong>Dataset status: Sample Retail Dataset</strong>
+              <small>Format: {uploadResult.format} · Status: Prepared</small>
+            </div>
+          )}
+        </>
+      ) : (
       <div
         className={`card upload-card${isDragging ? ' dragging' : ''}`}
         onDragEnter={(event) => {
@@ -144,8 +217,9 @@ function Upload({ dataset, onDatasetChange, onNavigate }) {
         </button>
         <span className="upload-limit">CSV, JSON, or Parquet files only</span>
       </div>
+      )}
 
-      {selectedFile && (
+      {!demoMode && selectedFile && (
         <div className="card selected-file-card">
           <div className="file-type">{getFileFormat(selectedFile.name)}</div>
           <div className="selected-file-info">
@@ -155,7 +229,7 @@ function Upload({ dataset, onDatasetChange, onNavigate }) {
         </div>
       )}
 
-      {uploadResult && (
+      {!demoMode && uploadResult && (
         <div className="card upload-status-card" role="status">
           <div className="selected-file-info">
             <strong>Dataset status: {uploadResult.file_name}</strong>
@@ -177,7 +251,7 @@ function Upload({ dataset, onDatasetChange, onNavigate }) {
         </p>
       )}
 
-      <div className="upload-actions">
+      {!demoMode && <div className="upload-actions">
         <button
           className="primary-button"
           type="button"
@@ -186,7 +260,7 @@ function Upload({ dataset, onDatasetChange, onNavigate }) {
         >
           {isUploading ? 'Uploading...' : 'Upload File'}
         </button>
-      </div>
+      </div>}
     </section>
   )
 }
